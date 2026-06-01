@@ -2194,3 +2194,109 @@ body.lightbox-open { overflow: hidden; }
   #bento-div.bt-div { grid-auto-rows: 138px !important; }
   #bento-div .bento-item-1 { grid-row: span 2 !important; }
 }
+
+/* --- FIX: stable homepage hero bento grid spacing --- */
+body.home-page .hero-bento {
+  padding: clamp(18px, 3vw, 34px) 0 clamp(46px, 6vw, 86px) !important;
+  overflow: hidden !important;
+}
+body.home-page .hero-bento-wrap.container {
+  width: min(100% - 40px, 1240px) !important;
+  max-width: 1240px !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  display: block !important;
+}
+body.home-page #bento-div.bt-div,
+body.home-page #bento-div.hero-bento-gallery,
+body.home-page #bento-div.carousel-inner.we-Carousel-inner {
+  width: 100% !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: clamp(10px, 1.5vw, 16px) !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-rows: clamp(150px, 12vw, 210px) !important;
+  grid-template-rows: none !important;
+  gap: clamp(12px, 1.35vw, 18px) !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body.home-page #bento-div > .bento-item,
+body.home-page #bento-div > .bento-tile {
+  position: relative !important;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: clamp(16px, 1.7vw, 28px) !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+body.home-page #bento-div > .bento-item-1 { grid-column: 1 / span 8 !important; grid-row: span 2 !important; }
+body.home-page #bento-div > .bento-item-2 { grid-column: 9 / span 4 !important; grid-row: span 2 !important; }
+body.home-page #bento-div > .bento-item-3 { grid-column: 1 / span 4 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item-4 { grid-column: 5 / span 4 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item-5 { grid-column: 9 / span 4 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item-6 { grid-column: 1 / span 3 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item-7 { grid-column: 4 / span 5 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item-8 { grid-column: 9 / span 4 !important; grid-row: span 1 !important; }
+body.home-page #bento-div > .bento-item:hover,
+body.home-page #bento-div > .bento-item:focus-visible {
+  transform: translateY(-3px) scale(1.015) !important;
+}
+body.home-page #bento-div > .bento-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 900px) {
+  body.home-page .hero-bento-wrap.container { width: min(100% - 24px, 760px) !important; }
+  body.home-page #bento-div.bt-div,
+  body.home-page #bento-div.hero-bento-gallery,
+  body.home-page #bento-div.carousel-inner.we-Carousel-inner {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-auto-rows: clamp(135px, 24vw, 190px) !important;
+    gap: 12px !important;
+    padding: 0 !important;
+  }
+  body.home-page #bento-div > .bento-item-1 { grid-column: 1 / span 6 !important; grid-row: span 2 !important; }
+  body.home-page #bento-div > .bento-item-2 { grid-column: 1 / span 3 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-3 { grid-column: 4 / span 3 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-4 { grid-column: 1 / span 3 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-5 { grid-column: 4 / span 3 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-6 { grid-column: 1 / span 2 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-7 { grid-column: 3 / span 2 !important; grid-row: span 1 !important; }
+  body.home-page #bento-div > .bento-item-8 { grid-column: 5 / span 2 !important; grid-row: span 1 !important; }
+}
+
+@media (max-width: 520px) {
+  body.home-page .hero-bento { padding-top: 12px !important; }
+  body.home-page .hero-bento-wrap.container { width: min(100% - 18px, 420px) !important; }
+  body.home-page #bento-div.bt-div,
+  body.home-page #bento-div.hero-bento-gallery,
+  body.home-page #bento-div.carousel-inner.we-Carousel-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 142px !important;
+    gap: 10px !important;
+  }
+  body.home-page #bento-div > .bento-item-1 { grid-column: 1 / span 2 !important; grid-row: span 2 !important; }
+  body.home-page #bento-div > .bento-item-2,
+  body.home-page #bento-div > .bento-item-3,
+  body.home-page #bento-div > .bento-item-4,
+  body.home-page #bento-div > .bento-item-5,
+  body.home-page #bento-div > .bento-item-6,
+  body.home-page #bento-div > .bento-item-7,
+  body.home-page #bento-div > .bento-item-8 {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+}
