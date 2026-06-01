@@ -1328,3 +1328,48 @@ p { color: var(--text-soft); }
   .plate-side, .salad-bowl, .brunch-plate { right: 150px; width: 108px; height: 108px; }
   .sauce-ribbon { width: 205px; top: 198px; }
 }
+
+/* --- Homepage hero hotfix: prevents carousel decoration labels from appearing as unstyled text --- */
+.hero-montanas .hero-slide-visual {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.hero-montanas .hero-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+}
+.hero-montanas .hero-slide.is-active {
+  z-index: 2 !important;
+}
+.hero-montanas .hero-carousel-content {
+  position: relative !important;
+  z-index: 3 !important;
+}
+.hero-montanas .plate-shape {
+  position: absolute !important;
+  z-index: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+  font-size: clamp(.72rem, 1.05vw, 1rem) !important;
+}
+.hero-montanas .plate-shape::before {
+  content: attr(data-label);
+}
+.hero-montanas .carousel-control,
+.hero-montanas .carousel-dots {
+  z-index: 6 !important;
+}
+
+@media (min-width: 768px) {
+  .hero-montanas .cmp.cmp-text.aem-GridColumn.aem-GridColumn--default--12 {
+    margin-left: clamp(16px, 4vw, 56px);
+  }
+}
