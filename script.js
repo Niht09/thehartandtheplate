@@ -200,3 +200,117 @@ if (heroCarousel) {
 
   setActive(sections[0]?.id || tabs[0].getAttribute('href').replace('#', ''));
 })();
+
+// Bento hero image gallery: random tile swaps + popup navigation
+(() => {
+  const gallery = document.querySelector('[data-bento-gallery]');
+  const lightbox = document.querySelector('[data-gallery-lightbox]');
+  if (!gallery || !lightbox) return;
+
+  const images = window.HEART_PLATE_GALLERY_IMAGES || [
+    { src: 'assets/gallery/food-1.svg', caption: 'Breakfast favourites' },
+    { src: 'assets/gallery/food-2.svg', caption: 'Italian classics' },
+    { src: 'assets/gallery/food-3.svg', caption: 'Comfort plates' },
+    { src: 'assets/gallery/food-4.svg', caption: 'Brunch plates' },
+    { src: 'assets/gallery/food-5.svg', caption: 'Dinner made fresh' },
+    { src: 'assets/gallery/food-6.svg', caption: 'Fresh greens and salads' },
+    { src: 'assets/gallery/food-7.svg', caption: 'Pickup-ready meals' },
+    { src: 'assets/gallery/food-8.svg', caption: 'Cozy dining room' }
+  ];
+
+  const tiles = Array.from(gallery.querySelectorAll('[data-gallery-index]'));
+  const lightboxImage = lightbox.querySelector('[data-gallery-lightbox-image]');
+  const caption = lightbox.querySelector('[data-gallery-caption]');
+  const closeButton = lightbox.querySelector('[data-gallery-close]');
+  const prevButton = lightbox.querySelector('[data-gallery-prev]');
+  const nextButton = lightbox.querySelector('[data-gallery-next]');
+  let activeIndex = 0;
+  let randomTimer;
+
+  const normalized = images.map((item) => typeof item === 'string' ? { src: item, caption: 'The Heart and Plate gallery image' } : item);
+
+  const setTileImage = (tile, imageIndex) => {
+    const image = normalized[imageIndex % normalized.length];
+    const img = tile.querySelector('img');
+    const label = tile.querySelector('span');
+    if (!img || !image) return;
+
+    tile.classList.add('is-changing');
+    window.setTimeout(() => {
+      img.src = image.src;
+      img.alt = image.caption || 'The Heart and Plate gallery image';
+      tile.dataset.galleryIndex = String(imageIndex % normalized.length);
+      if (label && image.caption) label.textContent = image.caption;
+      tile.classList.remove('is-changing');
+    }, 180);
+  };
+
+  const openLightbox = (index) => {
+    const image = normalized[index];
+    if (!image || !lightboxImage) return;
+    activeIndex = index;
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.caption || 'The Heart and Plate gallery image';
+    if (caption) caption.textContent = image.caption || '';
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    closeButton?.focus({ preventScroll: true });
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+  };
+
+  const showNext = (direction = 1) => {
+    activeIndex = (activeIndex + direction + normalized.length) % normalized.length;
+    const image = normalized[activeIndex];
+    if (!image || !lightboxImage) return;
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.caption || 'The Heart and Plate gallery image';
+    if (caption) caption.textContent = image.caption || '';
+  };
+
+  tiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const index = Number(tile.dataset.galleryIndex || 0);
+      openLightbox(index);
+    });
+  });
+
+  closeButton?.addEventListener('click', closeLightbox);
+  prevButton?.addEventListener('click', () => showNext(-1));
+  nextButton?.addEventListener('click', () => showNext(1));
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') showNext(-1);
+    if (event.key === 'ArrowRight') showNext(1);
+  });
+
+  const randomSwap = () => {
+    if (!tiles.length || normalized.length <= tiles.length) return;
+    const tile = tiles[Math.floor(Math.random() * tiles.length)];
+    const currentIndexes = new Set(tiles.map((item) => Number(item.dataset.galleryIndex || 0)));
+    const available = normalized
+      .map((_, index) => index)
+      .filter((index) => !currentIndexes.has(index));
+    const nextIndex = available.length
+      ? available[Math.floor(Math.random() * available.length)]
+      : Math.floor(Math.random() * normalized.length);
+    setTileImage(tile, nextIndex);
+  };
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    randomTimer = window.setInterval(randomSwap, 3800);
+  }
+
+  window.addEventListener('beforeunload', () => window.clearInterval(randomTimer));
+})();

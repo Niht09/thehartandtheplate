@@ -80,78 +80,54 @@
   </header>
 
   <main id="main">
-    <section class="hero hero-montanas" aria-labelledby="hero-title">
-      <div class="carousel-shell" data-hero-carousel>
-        <div class="carousel-inner we-Carousel-inner" aria-live="polite">
-          <article class="hero-slide is-active" data-slide>
-            <div class="hero-slide-visual hero-slide-visual-one" aria-hidden="true">
-              <div class="plate-shape plate-main" data-label="Breakfast" aria-hidden="true"></div>
-              <div class="plate-shape plate-side" data-label="Lunch" aria-hidden="true"></div>
-              <div class="plate-shape sauce-ribbon" data-label="10% Pickup" aria-hidden="true"></div>
-            </div>
-            <div class="container hero-carousel-content">
-              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
-                <p class="eyebrow">Breakfast • Lunch • Dinner</p>
-                <h1 id="hero-title">The Heart & Plate</h1>
-                <p>From heart to your plate — cozy Canadian comfort food, Italian classics, and freshly made meals served all day in Edmonton.</p>
-                <div class="hero-ctas">
-                  <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
-                  <a class="btn btn-light btn-lg" href="tel:+18254808811">Call Now</a>
-                  <a class="btn btn-outline btn-lg" href="menu.html">View Menu</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="hero-slide" data-slide>
-            <div class="hero-slide-visual hero-slide-visual-two" aria-hidden="true">
-              <div class="plate-shape pasta-bowl" data-label="Pasta" aria-hidden="true"></div>
-              <div class="plate-shape salad-bowl" data-label="Fresh" aria-hidden="true"></div>
-              <div class="plate-shape sauce-ribbon" data-label="Made Daily" aria-hidden="true"></div>
-            </div>
-            <div class="container hero-carousel-content">
-              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
-                <p class="eyebrow">Comfort plates made fresh</p>
-                <h2>Good food, warm service, and a big heart.</h2>
-                <p>Come by for breakfast, lunch, dinner, or call ahead for pickup at 8157 112 Ave NW, Edmonton.</p>
-                <div class="hero-ctas">
-                  <a class="btn btn-primary btn-lg" href="order-online.html">Start Your Order</a>
-                  <a class="btn btn-light btn-lg" href="https://www.google.com/maps/search/?api=1&query=8157%20112%20Ave%20NW%2C%20Edmonton%2C%20AB%20T5B%202V1" target="_blank" rel="noopener">Get Directions</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="hero-slide" data-slide>
-            <div class="hero-slide-visual hero-slide-visual-three" aria-hidden="true">
-              <div class="plate-shape rib-plate" data-label="Dinner" aria-hidden="true"></div>
-              <div class="plate-shape brunch-plate" data-label="Brunch" aria-hidden="true"></div>
-              <div class="plate-shape sauce-ribbon" data-label="Family Friendly" aria-hidden="true"></div>
-            </div>
-            <div class="container hero-carousel-content">
-              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
-                <p class="eyebrow">Grand opening offer</p>
-                <h2>Enjoy 10% off pickup orders.</h2>
-                <p>Order direct, call ahead, or stop by for your favorite breakfast, lunch, and dinner plates.</p>
-                <div class="hero-ctas">
-                  <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
-                  <a class="btn btn-light btn-lg" href="tel:+18254808811">Call 825-480-8811</a>
-                </div>
-              </div>
-            </div>
-          </article>
+    <section class="hero hero-bento" aria-labelledby="hero-title">
+      <div class="container hero-bento-wrap">
+        <div class="hero-bento-copy cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
+          <p class="eyebrow">Breakfast • Lunch • Dinner</p>
+          <h1 id="hero-title">The Heart &amp; Plate</h1>
+          <p class="hero-lead">From heart to your plate — cozy Canadian comfort food, Italian classics, and freshly made meals served all day in Edmonton.</p>
+          <div class="hero-offer-pill">Grand opening: 10% off pickup orders</div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
+            <a class="btn btn-light btn-lg" href="tel:+18254808811">Call Now</a>
+            <a class="btn btn-outline btn-lg" href="menu.html">View Menu</a>
+          </div>
         </div>
 
-        <button class="carousel-control carousel-control-prev" type="button" aria-label="Previous hero slide" data-carousel-prev>‹</button>
-        <button class="carousel-control carousel-control-next" type="button" aria-label="Next hero slide" data-carousel-next>›</button>
-
-        <div class="carousel-dots" role="tablist" aria-label="Hero carousel slides">
-          <button class="is-active" type="button" aria-label="Show slide 1" data-carousel-dot></button>
-          <button type="button" aria-label="Show slide 2" data-carousel-dot></button>
-          <button type="button" aria-label="Show slide 3" data-carousel-dot></button>
+        <div class="hero-bento-gallery carousel-inner we-Carousel-inner" data-bento-gallery aria-label="Food photo gallery">
+          <button class="bento-tile bento-tile-large" type="button" data-gallery-index="0" aria-label="Open breakfast gallery image">
+            <img src="assets/gallery/food-1.svg" alt="Breakfast plate at The Heart and Plate" loading="eager" decoding="async">
+            <span>Breakfast favourites</span>
+          </button>
+          <button class="bento-tile bento-tile-tall" type="button" data-gallery-index="1" aria-label="Open pasta gallery image">
+            <img src="assets/gallery/food-2.svg" alt="Fresh pasta and Italian classics" loading="eager" decoding="async">
+            <span>Italian classics</span>
+          </button>
+          <button class="bento-tile" type="button" data-gallery-index="2" aria-label="Open steak sandwich gallery image">
+            <img src="assets/gallery/food-3.svg" alt="Steak sandwich and comfort plates" loading="lazy" decoding="async">
+            <span>Comfort plates</span>
+          </button>
+          <button class="bento-tile" type="button" data-gallery-index="3" aria-label="Open pancakes gallery image">
+            <img src="assets/gallery/food-4.svg" alt="Pancakes and brunch plates" loading="lazy" decoding="async">
+            <span>Brunch</span>
+          </button>
+          <button class="bento-tile bento-tile-wide" type="button" data-gallery-index="4" aria-label="Open dinner gallery image">
+            <img src="assets/gallery/food-5.svg" alt="Dinner favourites and fresh meals" loading="lazy" decoding="async">
+            <span>Dinner made fresh</span>
+          </button>
         </div>
       </div>
     </section>
+
+    <div class="gallery-lightbox" data-gallery-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Hero gallery preview">
+      <button class="gallery-lightbox-close" type="button" data-gallery-close aria-label="Close gallery">×</button>
+      <button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" data-gallery-prev aria-label="Previous image">‹</button>
+      <figure class="gallery-lightbox-frame">
+        <img src="assets/gallery/food-1.svg" alt="The Heart and Plate gallery image" data-gallery-lightbox-image>
+        <figcaption data-gallery-caption>Breakfast favourites</figcaption>
+      </figure>
+      <button class="gallery-lightbox-nav gallery-lightbox-next" type="button" data-gallery-next aria-label="Next image">›</button>
+    </div>
 
     <section class="love section-pad" aria-labelledby="love-title">
       <div class="container">

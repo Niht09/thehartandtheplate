@@ -1422,7 +1422,7 @@ p { color: var(--text-soft); }
 .menu-category-trigger:focus-visible,
 .menu-tab-arrow:hover,
 .menu-tab-arrow:focus-visible {
-  background: var(--soft-taco-wash, #FFE1BD);
+  background: var(--soft-taco, #FFE1BD);
   outline: none;
 }
 .menu-category-trigger span {
@@ -1552,7 +1552,7 @@ p { color: var(--text-soft); }
 .menu-drawer-list a:hover,
 .menu-drawer-list a:focus-visible,
 .menu-drawer-list a.is-active {
-  background: var(--soft-taco-wash, #FFE1BD);
+  background: var(--soft-taco, #FFE1BD);
   color: var(--ribbon-red, #D94732);
   outline: none;
 }
@@ -1650,4 +1650,379 @@ p { color: var(--text-soft); }
   }
   .delivery-logo { max-width: 190px; height: 34px; }
   .delivery-logo-doordash { max-width: 172px; }
+}
+
+/* --- Revision: Bento-style hero image gallery with popup lightbox --- */
+.hero-bento {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 86px) 0;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(249, 163, 77, .22), transparent 34%),
+    radial-gradient(circle at 90% 20%, rgba(217, 71, 50, .12), transparent 30%),
+    var(--plate-cream);
+}
+
+.hero-bento::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -22% auto;
+  width: 42vw;
+  min-width: 320px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: rgba(103, 121, 85, .12);
+  pointer-events: none;
+}
+
+.hero-bento-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(520px, 1.12fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.hero-bento-copy {
+  max-width: 620px;
+}
+
+.hero-bento-copy h1 {
+  max-width: 10ch;
+  margin: 10px 0 18px;
+  font-size: clamp(4.2rem, 7vw, 9.6rem);
+  line-height: .88;
+  letter-spacing: -.06em;
+}
+
+.hero-lead {
+  max-width: 56ch;
+  font-size: clamp(1.7rem, 1.35vw, 2.05rem);
+  line-height: 1.65;
+}
+
+.hero-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin: 12px 0 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--soft-taco);
+  color: var(--deep-plum);
+  border: 1px solid rgba(217, 71, 50, .25);
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(31, 7, 36, .08);
+}
+
+.hero-bento-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(88px, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+  min-height: clamp(440px, 42vw, 610px);
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.bento-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 130px;
+  padding: 0;
+  border: 0;
+  border-radius: clamp(18px, 2vw, 34px);
+  background: var(--warm-white);
+  box-shadow:
+    0 0 .5px rgba(31, 7, 36, .16),
+    0 14px 34px rgba(31, 7, 36, .14);
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.bento-tile:hover,
+.bento-tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 .5px rgba(31, 7, 36, .18),
+    0 18px 44px rgba(31, 7, 36, .18);
+}
+
+.bento-tile:focus-visible {
+  outline: 3px solid rgba(217, 71, 50, .45);
+  outline-offset: 4px;
+}
+
+.bento-tile:active { transform: scale(.985); }
+
+.bento-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity .35s ease, transform .8s ease;
+}
+
+.bento-tile:hover img { transform: scale(1.045); }
+.bento-tile.is-changing img { opacity: .18; }
+
+.bento-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 7, 36, .62), rgba(31, 7, 36, .04) 58%);
+  pointer-events: none;
+}
+
+.bento-tile span {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  color: #fff;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+
+.bento-tile-large {
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 3;
+}
+
+.bento-tile-tall {
+  grid-column: 4 / span 2;
+  grid-row: 1 / span 4;
+}
+
+.bento-tile-wide {
+  grid-column: 1 / span 3;
+  grid-row: 4 / span 1;
+}
+
+.bento-tile:nth-of-type(3) {
+  grid-column: 6 / span 1;
+  grid-row: 1 / span 2;
+}
+
+.bento-tile:nth-of-type(4) {
+  grid-column: 6 / span 1;
+  grid-row: 3 / span 2;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 980px) 72px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 84px 22px 28px;
+  background: rgba(31, 7, 36, .88);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.gallery-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gallery-lightbox-frame {
+  overflow: hidden;
+  width: min(100%, 980px);
+  margin: 0;
+  border-radius: 28px;
+  background: var(--warm-white);
+  box-shadow: 0 24px 80px rgba(0,0,0,.36);
+}
+
+.gallery-lightbox-frame img {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 720px);
+  object-fit: contain;
+  background: #120216;
+}
+
+.gallery-lightbox-frame figcaption {
+  padding: 16px 20px 18px;
+  color: var(--deep-plum);
+  font-weight: 900;
+  text-align: center;
+}
+
+.gallery-lightbox-close,
+.gallery-lightbox-nav {
+  border: 0;
+  color: var(--deep-plum);
+  background: var(--warm-white);
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-nav:hover { background: var(--soft-taco); }
+.gallery-lightbox-close:active,
+.gallery-lightbox-nav:active { transform: scale(.95); }
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.gallery-lightbox-nav {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+body.lightbox-open { overflow: hidden; }
+
+@media (max-width: 1080px) {
+  .hero-bento-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-bento-copy {
+    max-width: 760px;
+  }
+
+  .hero-bento-copy h1 {
+    max-width: 12ch;
+  }
+
+  .hero-bento-gallery {
+    min-height: 560px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-bento {
+    padding: 32px 0 42px;
+  }
+
+  .hero-bento-copy h1 {
+    font-size: clamp(4.4rem, 16vw, 6.4rem);
+    line-height: .92;
+  }
+
+  .hero-bento-copy .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero-bento-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 220px 160px 160px;
+    gap: 12px;
+    min-height: auto;
+  }
+
+  .bento-tile,
+  .bento-tile-large,
+  .bento-tile-tall,
+  .bento-tile-wide,
+  .bento-tile:nth-of-type(3),
+  .bento-tile:nth-of-type(4) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .bento-tile-large {
+    grid-column: 1 / -1;
+  }
+
+  .bento-tile-wide {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-lightbox {
+    grid-template-columns: 1fr;
+    padding: 84px 14px 92px;
+  }
+
+  .gallery-lightbox-frame {
+    border-radius: 22px;
+  }
+
+  .gallery-lightbox-frame img {
+    max-height: 64vh;
+  }
+
+  .gallery-lightbox-nav {
+    position: fixed;
+    bottom: 24px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .gallery-lightbox-prev { left: calc(50% - 74px); }
+  .gallery-lightbox-next { right: calc(50% - 74px); }
+}
+
+
+/* --- Revision: Brandfetch delivery logos + fixed desktop Call to Order sizing --- */
+.order-direct-card a.order-call-btn,
+.order-direct-card .btn.order-call-btn,
+.order-direct-card .btn-light.order-call-btn {
+  width: fit-content !important;
+  min-width: 132px !important;
+  max-width: 180px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  aspect-ratio: auto !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: start !important;
+  align-self: start !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+.delivery-card .delivery-logo-wrap {
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+.delivery-card .delivery-logo {
+  max-width: 220px;
+  height: 34px;
+  object-fit: contain;
+}
+.delivery-logo-skip { max-width: 220px; }
+.delivery-logo-ubereats { max-width: 165px; }
+.delivery-logo-doordash { max-width: 190px; }
+@media (max-width: 560px) {
+  .order-direct-card a.order-call-btn,
+  .order-direct-card .btn.order-call-btn,
+  .order-direct-card .btn-light.order-call-btn {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 50px !important;
+  }
+  .delivery-card .delivery-logo { height: 30px; }
 }
