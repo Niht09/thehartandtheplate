@@ -1610,3 +1610,44 @@ p { color: var(--text-soft); }
   }
   .menu-section { scroll-margin-top: calc(var(--header-height, 76px) + 74px); }
 }
+
+
+/* Order page refinements: pickup CTA sizing + delivery platform logos */
+.order-direct-card .order-call-btn {
+  min-height: 48px;
+  width: auto;
+  min-width: 144px;
+  max-width: max-content;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  align-self: start;
+  line-height: 1.1;
+}
+.delivery-logo-wrap {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 2px;
+}
+.delivery-logo {
+  display: block;
+  max-width: 210px;
+  width: auto;
+  height: 38px;
+  object-fit: contain;
+}
+.delivery-logo-doordash { max-width: 190px; }
+@media (max-width: 560px) {
+  .order-direct-card .order-call-btn {
+    width: 100%;
+    max-width: none;
+    min-height: 52px;
+  }
+  .delivery-logo { max-width: 190px; height: 34px; }
+  .delivery-logo-doordash { max-width: 172px; }
+}
