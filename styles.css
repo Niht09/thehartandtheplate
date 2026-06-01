@@ -2021,3 +2021,61 @@ body.lightbox-open { overflow: hidden; }
     grid-column: 1 / -1 !important;
   }
 }
+
+
+/* --- Revision: hero first row is gallery only; removed hero copy/card section --- */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.hero-bento {
+  padding: clamp(34px, 5vw, 74px) 0 clamp(48px, 6vw, 90px) !important;
+}
+
+.hero-bento-wrap {
+  display: block !important;
+  width: min(100%, 1260px) !important;
+}
+
+.hero-bento-copy,
+.hero-bento-copy.cmp.cmp-text.aem-GridColumn.aem-GridColumn--default--12 {
+  display: none !important;
+}
+
+.hero-bento-gallery.carousel-inner.we-Carousel-inner,
+.hero-bento-gallery {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(6, minmax(92px, 1fr)) !important;
+  min-height: clamp(690px, 67vw, 920px) !important;
+}
+
+@media (min-width: 1280px) {
+  .hero-bento-gallery.carousel-inner.we-Carousel-inner,
+  .hero-bento-gallery {
+    max-width: 1220px !important;
+    min-height: 900px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-bento {
+    padding-top: 26px !important;
+  }
+  .hero-bento-gallery.carousel-inner.we-Carousel-inner,
+  .hero-bento-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 230px repeat(4, 165px) !important;
+    min-height: auto !important;
+  }
+}
