@@ -84,3 +84,119 @@ if (heroCarousel) {
     restartAuto();
   }
 }
+
+// Uber Eats-style sticky menu tabs and category drawer
+(() => {
+  const tabScroller = document.querySelector('[data-menu-tabs]');
+  const tabs = Array.from(document.querySelectorAll('[data-menu-tab]'));
+  const sections = tabs
+    .map((tab) => document.querySelector(tab.getAttribute('href')))
+    .filter(Boolean);
+  const prevButton = document.querySelector('[data-menu-tabs-prev]');
+  const nextButton = document.querySelector('[data-menu-tabs-next]');
+  const drawer = document.querySelector('[data-menu-drawer]');
+  const drawerOpen = document.querySelector('[data-menu-drawer-open]');
+  const drawerClose = document.querySelector('[data-menu-drawer-close]');
+  const drawerBackdrop = document.querySelector('[data-menu-drawer-backdrop]');
+  const drawerLinks = Array.from(document.querySelectorAll('[data-menu-drawer-link]'));
+
+  if (!tabScroller || !tabs.length) return;
+
+  const setActive = (id) => {
+    tabs.forEach((tab) => {
+      const isActive = tab.getAttribute('href') === `#${id}`;
+      tab.classList.toggle('is-active', isActive);
+      tab.setAttribute('aria-current', isActive ? 'true' : 'false');
+      if (isActive) {
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+
+    drawerLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+    });
+  };
+
+  const getStickyOffset = () => {
+    const header = document.querySelector('[data-header]');
+    const sticky = document.querySelector('[data-menu-sticky]');
+    return (header?.offsetHeight || 0) + (sticky?.offsetHeight || 0) + 14;
+  };
+
+  const scrollToSection = (hash) => {
+    const target = document.querySelector(hash);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - getStickyOffset();
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', (event) => {
+      event.preventDefault();
+      const hash = tab.getAttribute('href');
+      scrollToSection(hash);
+      history.replaceState(null, '', hash);
+    });
+  });
+
+  prevButton?.addEventListener('click', () => {
+    tabScroller.scrollBy({ left: -320, behavior: 'smooth' });
+  });
+
+  nextButton?.addEventListener('click', () => {
+    tabScroller.scrollBy({ left: 320, behavior: 'smooth' });
+  });
+
+  const openDrawer = () => {
+    if (!drawer) return;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOpen?.setAttribute('aria-expanded', 'true');
+    if (drawerBackdrop) drawerBackdrop.hidden = false;
+    document.body.classList.add('category-drawer-open');
+  };
+
+  const closeDrawer = () => {
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerOpen?.setAttribute('aria-expanded', 'false');
+    if (drawerBackdrop) drawerBackdrop.hidden = true;
+    document.body.classList.remove('category-drawer-open');
+  };
+
+  drawerOpen?.addEventListener('click', openDrawer);
+  drawerClose?.addEventListener('click', closeDrawer);
+  drawerBackdrop?.addEventListener('click', closeDrawer);
+
+  drawerLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const hash = link.getAttribute('href');
+      closeDrawer();
+      scrollToSection(hash);
+      history.replaceState(null, '', hash);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDrawer();
+  });
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target?.id) setActive(visible.target.id);
+    }, {
+      root: null,
+      rootMargin: `-${getStickyOffset()}px 0px -55% 0px`,
+      threshold: [0.08, 0.2, 0.4]
+    });
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  setActive(sections[0]?.id || tabs[0].getAttribute('href').replace('#', ''));
+})();
