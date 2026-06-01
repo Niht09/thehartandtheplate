@@ -80,43 +80,75 @@
   </header>
 
   <main id="main">
-    <section class="hero section-pad" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Breakfast • Lunch • Dinner</p>
-          <h1 id="hero-title">The Heart & Plate</h1>
-          <p class="hero-lead">From heart to your plate — cozy Canadian comfort food, Italian classics, and freshly made meals served all day in Edmonton.</p>
-
-          <div class="hero-offer" aria-label="Grand opening offer">
-            <span class="offer-kicker">Grand Opening</span>
-            <strong>10% Off Pickup Orders</strong>
-            <span>Call ahead or order online and enjoy a limited-time pickup discount.</span>
-          </div>
-
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
-            <a class="btn btn-outline btn-lg" href="tel:+18254808811">Call Now</a>
-            <a class="btn btn-light btn-lg" href="https://www.google.com/maps/search/?api=1&query=8157%20112%20Ave%20NW%2C%20Edmonton%2C%20AB%20T5B%202V1" target="_blank" rel="noopener">Directions</a>
-          </div>
-
-          <div class="quick-info" aria-label="Restaurant details">
-            <div>
-              <span>Find us</span>
-              <strong>8157 112 Ave NW, Edmonton</strong>
+    <section class="hero hero-montanas" aria-labelledby="hero-title">
+      <div class="carousel-shell" data-hero-carousel>
+        <div class="carousel-inner we-Carousel-inner" aria-live="polite">
+          <article class="hero-slide is-active" data-slide>
+            <div class="hero-slide-visual hero-slide-visual-one" aria-hidden="true">
+              <div class="plate-shape plate-main">Breakfast</div>
+              <div class="plate-shape plate-side">Lunch</div>
+              <div class="plate-shape sauce-ribbon">10% Pickup</div>
             </div>
-            <div>
-              <span>Call</span>
-              <strong>825-480-8811</strong>
+            <div class="container hero-carousel-content">
+              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
+                <p class="eyebrow">Breakfast • Lunch • Dinner</p>
+                <h1 id="hero-title">The Heart & Plate</h1>
+                <p>From heart to your plate — cozy Canadian comfort food, Italian classics, and freshly made meals served all day in Edmonton.</p>
+                <div class="hero-ctas">
+                  <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
+                  <a class="btn btn-light btn-lg" href="tel:+18254808811">Call Now</a>
+                  <a class="btn btn-outline btn-lg" href="menu.html">View Menu</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <article class="hero-slide" data-slide>
+            <div class="hero-slide-visual hero-slide-visual-two" aria-hidden="true">
+              <div class="plate-shape pasta-bowl">Pasta</div>
+              <div class="plate-shape salad-bowl">Fresh</div>
+              <div class="plate-shape sauce-ribbon">Made Daily</div>
+            </div>
+            <div class="container hero-carousel-content">
+              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
+                <p class="eyebrow">Comfort plates made fresh</p>
+                <h2>Good food, warm service, and a big heart.</h2>
+                <p>Come by for breakfast, lunch, dinner, or call ahead for pickup at 8157 112 Ave NW, Edmonton.</p>
+                <div class="hero-ctas">
+                  <a class="btn btn-primary btn-lg" href="order-online.html">Start Your Order</a>
+                  <a class="btn btn-light btn-lg" href="https://www.google.com/maps/search/?api=1&query=8157%20112%20Ave%20NW%2C%20Edmonton%2C%20AB%20T5B%202V1" target="_blank" rel="noopener">Get Directions</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-slide" data-slide>
+            <div class="hero-slide-visual hero-slide-visual-three" aria-hidden="true">
+              <div class="plate-shape rib-plate">Dinner</div>
+              <div class="plate-shape brunch-plate">Brunch</div>
+              <div class="plate-shape sauce-ribbon">Family Friendly</div>
+            </div>
+            <div class="container hero-carousel-content">
+              <div class="cmp cmp-text aem-GridColumn aem-GridColumn--default--12">
+                <p class="eyebrow">Grand opening offer</p>
+                <h2>Enjoy 10% off pickup orders.</h2>
+                <p>Order direct, call ahead, or stop by for your favorite breakfast, lunch, and dinner plates.</p>
+                <div class="hero-ctas">
+                  <a class="btn btn-primary btn-lg" href="order-online.html">Order Online</a>
+                  <a class="btn btn-light btn-lg" href="tel:+18254808811">Call 825-480-8811</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="hero-art" aria-label="The Heart and Plate restaurant brand artwork">
-          <div class="logo-card">
-            <img src="assets/logo.png" alt="From Heart to Your Plate logo" width="520" height="350">
-          </div>
-          <div class="hero-chip chip-one">Freshly made</div>
-          <div class="hero-chip chip-two">Open daily</div>
+        <button class="carousel-control carousel-control-prev" type="button" aria-label="Previous hero slide" data-carousel-prev>‹</button>
+        <button class="carousel-control carousel-control-next" type="button" aria-label="Next hero slide" data-carousel-next>›</button>
+
+        <div class="carousel-dots" role="tablist" aria-label="Hero carousel slides">
+          <button class="is-active" type="button" aria-label="Show slide 1" data-carousel-dot></button>
+          <button type="button" aria-label="Show slide 2" data-carousel-dot></button>
+          <button type="button" aria-label="Show slide 3" data-carousel-dot></button>
         </div>
       </div>
     </section>
