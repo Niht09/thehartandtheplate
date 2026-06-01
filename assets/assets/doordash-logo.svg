@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-labelledby="title">
+  <title id="title">DoorDash</title>
+  <rect width="320" height="72" rx="14" fill="none"/>
+  <path d="M4 24h40c15 0 24 9 24 24H29c-15 0-25-9-25-24Z" fill="#D94732"/>
+  <text x="82" y="49" fill="#1F0724" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-2">DoorDash</text>
+</svg>
